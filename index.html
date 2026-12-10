@@ -186,22 +186,24 @@ p{margin:0}
 
 <style>
 .role{background:var(--bg)}
-.rsteps{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:r}
-.rsteps li{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
-.rsteps li::before{counter-increment:r;content:counter(r);display:block;font:800 40px/1 Sora,sans-serif;color:var(--pur2);margin-bottom:14px}
-.rsteps b{display:block;font:700 18px/1.25 Sora,Inter,sans-serif;margin-bottom:8px;text-wrap:pretty}
-.rsteps span{font-size:15.5px;color:var(--soft)}
-@media(max-width:1000px){.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.rsteps{grid-template-columns:minmax(0,1fr)}}
+.role .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(24px,5vw,72px);align-items:start}
+.rsteps{margin:0;padding:0;list-style:none;counter-reset:r}
+.rsteps li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;padding-bottom:28px}
+.rsteps li:last-child{padding-bottom:0}
+.rsteps li::before{counter-increment:r;content:counter(r);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--pur);color:#fff;font:800 19px Sora,sans-serif;position:relative;z-index:1}
+.rsteps li:not(:last-child)::after{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:var(--line)}
+.rsteps b{display:block;font:700 19px/1.25 Sora,Inter,sans-serif;margin:10px 0 6px}
+.rsteps span{display:block;font-size:16px;color:var(--soft);max-width:36em}
+@media(max-width:760px){.role .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band role" id="role">
   <div class="wrap">
     <h2>What I did</h2>
     <ol class="rsteps">
-      <li><b>Led the research</b><span>Designed and led user research on what helps shoppers triage homes on Zillow.</span></li>
-      <li><b>Turned findings into design</b><span>Partnered with design to turn research into concepts, then tested them with shoppers.</span></li>
-      <li><b>Defined "good" for the AI</b><span>Built the eval criteria with Applied Science and content design, then ran human-in-the-loop analysis to refine model output.</span></li>
-      <li><b>Proved it with an A/B test</b><span>Designed and ran the A/B test to validate the experience before full launch.</span></li>
+      <li><div><b>Led the research</b><span>Designed and led user research on what helps shoppers triage homes on Zillow.</span></div></li>
+      <li><div><b>Turned findings into design</b><span>Partnered with design to turn research into concepts, then tested them with shoppers.</span></div></li>
+      <li><div><b>Defined "good" for the AI</b><span>Built the eval criteria with Applied Science and content design, then ran human-in-the-loop analysis to refine model output.</span></div></li>
+      <li><div><b>Proved it with an A/B test</b><span>Designed and ran the A/B test to validate the experience before full launch.</span></div></li>
     </ol>
   </div>
 </section>
@@ -217,8 +219,8 @@ p{margin:0}
 .gtag{display:inline-block;margin-top:10px;background:var(--pur);color:#fff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:999px}
 .hard{margin-top:clamp(36px,4vw,52px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
 .tt{font:700 clamp(22px,2.4vw,28px)/1.15 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
-.tcards{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
-@media(max-width:1100px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tcards{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;max-width:980px}
+
 .tc{padding:0}
 .tc h3{font-size:17px;margin-bottom:4px}
 .tc p{font-size:15px;color:var(--soft)}
