@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valerie Sans, Product Manager, Zillow</title>
+<meta name="claude:search" content="A one-page product case study about AI-generated home insights shown in a real estate recommendation email. Visitors can switch between design variants of the insight module, then read the problem, approach, A/B test design and impact. Bright purple and blue, with sparkles, like a portfolio case study. Explains how the AI behind each insight works, with expandable cards on the problem and test design. Tap the insights to see the listing page they open. Shows real email design concepts with a variant switcher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful portfolio case study, confident and clear
+   IDEA the email card itself, with its AI "What stands out" module, as a living specimen
+   PICTURE the listing card large in a purple field, sparkles twinkling, variant switcher beside it
+   COLOUR bright purple ground, Zillow blue support, white cards, lime-yellow sparkle accent
+   TYPE Sora display + Inter text
+   LAYOUT laptop: title left, live card right; phone: title, card, switcher */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#111116,#eef2fa);--soft:light-dark(#545468,#aab4c8);--pur:#6004b0;--pur2:light-dark(#6004b0,#c7a6ff);--blue:#0041d9;--spark:#c9a6ff;--tint:light-dark(#f0f6ff,#0c1a3d);--line:light-dark(#dde6f5,#26365e);--card:light-dark(#fff,#0d1a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.ax{margin-top:16px;font-size:17px;max-width:38em}
+.ax>b:first-child{font-weight:800}
+.bl{margin:8px 0 0;padding-left:20px;font-size:17px;max-width:38em}
+.bl li{margin-bottom:6px}
+.sol p.kick,.kick{font:600 clamp(19px,2vw,23px)/1.3 Sora,Inter,sans-serif;color:var(--pur2);margin-top:10px;max-width:34em}
+.sub{font-size:clamp(22px,2.4vw,28px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#001751;color:#fff;position:relative;z-index:2;overflow:visible}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{max-width:16em}
+.sum{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc{display:flex;flex-direction:column;position:relative;color:#fff;align-self:stretch;background:#142a6b;border:1px solid #2d4488;border-radius:20px;padding:18px 20px;transition:background .2s,border-color .2s}
+.sc:hover{background:#1a3380;border-color:var(--spark)}
+.sc:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+.sc summary{list-style:none;cursor:pointer;flex:1;display:flex;flex-direction:column}
+.sc summary::-webkit-details-marker{display:none}
+.sc summary:focus-visible{outline:3px solid var(--spark);outline-offset:4px;border-radius:8px}
+.sc span{display:block}
+.more2{display:inline-block;margin-top:auto;padding-top:12px;font:700 13px Inter,sans-serif;font-style:normal;color:var(--spark)}
+.more2::after{content:" +"}
+.sc[open] .more2::after{content:" \2212"}
+.sc[open] .more2{opacity:.8}
+.ex{position:absolute;left:-1px;right:-1px;top:calc(100% + 8px);z-index:6;background:#142a6b;border:1px solid #c9a6ff;border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);font-size:15px;line-height:1.5;color:#e6ecf8}
+.ex p+p,.ex p+ul{margin-top:8px}
+.ex ul{margin:6px 0 0;padding-left:18px}
+.sc .ex b{display:inline;font:inherit;font-weight:700;color:#fff;margin:0}
+.sc b{display:block;font:800 17px Sora,sans-serif;color:var(--spark);margin-bottom:6px}
+.sc span{font-size:15px;line-height:1.5;color:#d6def0}
+.dz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.dz .stage{padding-top:0}
+.dz .intro{padding-top:0;align-self:stretch;display:flex;flex-direction:column}
+@media(min-width:861px){.dz .intro{padding-bottom:36px}.dz .intro p.lede{margin-top:auto;padding-top:28px}}
+.switch{margin-top:26px}
+.dz h2{color:#fff}
+.sum2{margin-top:clamp(28px,4vw,48px)}
+@media(max-width:860px){.sum{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+.hl{color:var(--spark);font-weight:800;white-space:nowrap;position:relative}
+.hl::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.12em;border-radius:99px;background:var(--spark);opacity:.55}
+.qs{font:600 clamp(16px,1.5vw,18px)/1.65 Inter,sans-serif;margin-top:22px;color:#e9eefa;border-left:3px solid var(--spark);padding:2px 0 2px 16px}
+.tldr{display:inline-block;background:var(--spark);color:#001751;font:800 13px/1 Sora,Inter,sans-serif;padding:6px 10px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.hero p.lede{margin-top:clamp(26px,3vw,36px)}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);margin-top:18px;max-width:34em;color:#d6def0}
+.proj{font:700 clamp(16px,1.6vw,19px)/1.2 Sora,Inter,sans-serif;color:var(--spark);margin:0 0 14px}
+.who{margin:0 0 clamp(36px,5vw,64px);display:flex;flex-wrap:wrap;gap:4px 0;font:600 15px/1.4 Inter,sans-serif;color:#d6def0}
+.who span+span::before{content:"\00B7";margin:0 12px;color:var(--spark)}
+@media(max-width:480px){.who{font-size:13.5px}.who span+span::before{margin:0 7px}}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#fff}
+
+.switch>p:not(.note){font-size:15px;font-weight:600;color:#d6def0;margin:10px 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{background:rgba(255,255,255,.14)}
+.seg button[aria-pressed=true]{background:#fff;color:#001751;border-color:#fff}
+.seg button:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+.note{margin-top:14px;font-size:15px;color:#d6def0;min-height:3.2em;max-width:32em}
+.stage{position:relative;display:grid;justify-items:center;padding:8px 0}
+.mail{width:min(100%,420px);background:#fff;color:#17112b;border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,10,40,.55);overflow:hidden;position:relative;z-index:1}
+.mhead{padding:18px 22px 8px;font:700 22px/1.15 Sora,sans-serif}
+.msub{padding:0 22px 14px;font-size:14px;color:#5c5375}
+.lcard{margin:0 16px;border:1px solid #ece6f8;border-radius:16px;overflow:hidden}
+.house{display:block;width:100%;height:auto;background:#bfe3ff}
+.lbody{padding:12px 16px 4px}
+.price{font:800 24px Sora,sans-serif}
+.meta{font-size:14px;color:#2b2540}
+.meta b{font-weight:700}
+.addr{font-size:14px;color:#5c5375}
+.ws{margin:12px 16px 16px;padding-top:12px;border-top:1px solid #ece6f8;transition:opacity .25s}
+.ws h3{font-size:17px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ai{display:inline-flex;align-items:center;gap:5px;font:500 13px Inter,sans-serif;color:#5c5375;letter-spacing:0}
+.ai svg{width:15px;height:15px;flex:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1.5px solid #6004b0;color:#17112b;border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill.blur{color:transparent;background:linear-gradient(90deg,#e6e0f2,#f3effa);border-color:#cbbfe6;min-width:96px}
+.ins{font-size:14px;line-height:1.5}
+.ins li{margin-bottom:6px}
+.ins ul{margin:0;padding-left:18px}
+.more{display:inline-block;margin-top:6px;color:#0041d9;font-weight:700;font-size:14px}
+.cta{margin:4px 16px 22px;display:inline-block;background:#0041d9;color:#fff;font-weight:700;border-radius:12px;padding:11px 18px;font-size:15px}
+.fb{font-size:13px;color:#5c5375;margin:0 16px 4px}
+.shot{margin:0;width:min(100%,400px);background:#fff;border-radius:22px;padding:10px;box-shadow:0 24px 60px -20px rgba(0,10,40,.55);position:relative;z-index:1}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;transition:opacity .2s}
+.sp{position:absolute;fill:var(--spark);animation:tw 2.6s ease-in-out infinite;z-index:2;pointer-events:none}
+.sp.w{fill:#fff}
+.sp.p{fill:#a6e5ff}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky .sp{z-index:0}
+@keyframes tw{0%,100%{transform:scale(.5) rotate(0);opacity:.35}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+.stage .switch{width:min(100%,460px);margin-top:22px}
+.switch>p.tl{font-size:15px;font-weight:500;color:#d6def0;margin:0 0 16px}
+.tl b{color:#fff}
+.seg{align-items:flex-start;row-gap:10px}
+.win{position:relative;display:inline-flex}
+.seg .win button{border:2.5px solid #b98cff;box-shadow:0 0 0 4px rgba(185,140,255,.45),0 0 18px rgba(185,140,255,.55)}
+.wtag{position:absolute;left:4px;top:calc(100% + 12px);white-space:nowrap;color:var(--spark);font:700 11px/1.2 Inter,sans-serif}
+.stage .seg{padding-bottom:28px;row-gap:36px}
+.sv{position:relative;aspect-ratio:720/1146;overflow:hidden}
+.iw{position:relative}
+.hot{position:absolute;left:5%;width:90%;border-radius:12px;border:0;background:transparent;cursor:pointer;box-shadow:0 0 0 3px #b98cff;animation:pulse 1.6s ease-in-out infinite}
+.hot:focus-visible{outline:3px solid #001751;outline-offset:3px}
+.tap{position:absolute;right:6px;top:-30px;background:#6004b0;color:#fff;font:700 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(185,140,255,1)}50%{box-shadow:0 0 0 8px rgba(185,140,255,.3)}}
+.cur{position:absolute;left:85%;top:96%;width:26px;height:26px;z-index:3;pointer-events:none;opacity:0;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1),opacity .3s,transform .15s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.cur.on{opacity:1}
+.cur.press{transform:scale(.8)}
+.hot.flash{background:rgba(185,140,255,.22)}
+.shot{position:relative}
+.hv{position:absolute;inset:10px;overflow-y:auto;background:#fff;border-radius:14px;scrollbar-width:none;z-index:4;animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.hv .bar{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;gap:10px;padding:4px 6px 8px;font:600 14px Inter,sans-serif;color:#111116}
+.hv .bar button{font:700 14px Inter,sans-serif;border:0;background:none;color:#0041d9;cursor:pointer;min-height:44px;padding:0 6px}
+.hv img{display:block;width:100%;height:auto;border-radius:14px}
+.sample{margin-top:14px;font-size:13px;color:#d6def0;text-align:center}
+@media(max-width:860px){.dz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap"><div class="who"><span>Valerie Sans</span><span>Senior Product Manager</span><span>Zillow</span></div></div>
+  <div class="wrap dz">
+    <div class="intro">
+      <p class="proj">Personalized Property Fit</p>
+      <h1>Zillow has 173M homes. Shoppers need to know…<br><span class="hl">why this one?</span></h1>
+      <p class="qs">What's special about it?<br>How does it compare to others I liked?<br>Is it worth my time?</p>
+      <p class="lede"><span class="tldr">TL;DR</span> I led the product launch of Zillow's AI home insights in email, owning everything from insight generation to how they surface, so shoppers know why a home is worth a look before they even click.</p>
+
+    </div>
+    <div class="stage" id="stage">
+      <figure class="shot" id="shotbox"><div class="sv" id="sv"><div class="iw"><img id="shot" src="img/pills.jpg" alt="Email design: What stands out module with insight pills" width="720" height="1146"><div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2l14 9-6.2 1.3 3.6 7.2-2.7 1.3-3.6-7.2L5 18z" fill="#fff" stroke="#111116" stroke-width="1.4" stroke-linejoin="round"/></svg></div><button class="hot" id="hot" aria-label="Tap the insights to open the listing page"></button></div></div>
+        <div class="hv" id="hv" hidden><div class="bar"><button id="back">&lsaquo; Back to email</button><span>Listing page</span></div><img src="img/hdp-mobile.jpg" alt="Mobile listing page opened to the What stands out section, with insight cards and thumbs up and down" width="386" height="625"></div></figure>
+      <div class="switch" id="switch">
+        <p class="tl">Led user research and partnered with design to test concepts. <b>See the variants we tested:</b></p>
+        <div class="seg" role="group" aria-label="Design variant">
+          <span class="win"><button id="v-pills" data-v="pills" aria-pressed="true">Pills</button><span class="wtag">&#9733; User testing winner</span></span>
+          <button id="v-one" data-v="one" aria-pressed="false">See more</button>
+          <button id="v-full" data-v="full" aria-pressed="false">Explanation</button>
+          <button id="v-blur" data-v="blur" aria-pressed="false">CTAs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sum">
+      <details class="sc"><summary><b>Customer problem</b><span>Shoppers spend just 2 seconds scanning each email. What if they could quickly tell a home was worth their time before even deciding to click?</span><i class="more2">More</i></summary>
+        <div class="ex"><p><b>Why it matters:</b> Every recommendation email showed the same photo, price and bed/bath count as the next one, so there wasn't much reason to click.</p><p><b>What shoppers ask in two seconds:</b></p><ul><li>Why this home?</li><li>What makes it different?</li><li>Is it worth opening?</li></ul></div></details>
+      <details class="sc"><summary><b>What</b><span>AI-generated "What stands out" insights about a home that tell shoppers why a recommended listing is a good fit for them, right in the email.</span><i class="more2">More</i></summary>
+        <div class="ex"><p><b>How it works:</b></p><ul><li>Up to six insight pills on each recommended home.</li><li>Each compares the home to similar nearby listings, using listing data, MLS data, photos and the shopper's activity.</li><li>One tap lands on the insights section of the listing page.</li></ul></div></details>
+      <details class="sc"><summary><b>Why</b><span>Objective facts about a home are most helpful when you see them next to similar homes. Putting that context right in the inbox makes a shopper more likely to click.</span><i class="more2">More</i></summary>
+        <div class="ex"><p><b>For example:</b> "4 bedrooms" says little. "A fourth bedroom is rare under $700K here" helps someone decide.</p><p><b>The goal:</b> help people decide faster, whether that meant clicking or moving on.</p></div></details>
+      <details class="sc"><summary><b>A/B test design</b><span>Tested emails with insights against emails without them. Click-through rate was the main measure, with inbox health watched closely to protect deliverability.</span><i class="more2">More</i></summary>
+        <div class="ex"><p><b>Hypothesis:</b> Showing what makes a home different gives shoppers a reason to click, without hurting inbox health.</p><ul><li><b>Control:</b> today's card, no insights</li><li><b>Treatment:</b> the same card plus AI insight pills</li><li><b>Primary:</b> click-through rate</li><li><b>Secondary:</b> visits and engaged users</li><li><b>Guardrails:</b> deliverability, unsubscribes, spam complaints</li></ul></div></details>
+    </div>
+  </div>
+</header>
+
+<style>
+.role{background:var(--bg)}
+.rsteps{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:r}
+.rsteps li{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.rsteps li::before{counter-increment:r;content:counter(r);display:block;font:800 40px/1 Sora,sans-serif;color:var(--pur2);margin-bottom:14px}
+.rsteps b{display:block;font:700 18px/1.25 Sora,Inter,sans-serif;margin-bottom:8px;text-wrap:pretty}
+.rsteps span{font-size:15.5px;color:var(--soft)}
+@media(max-width:1000px){.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rsteps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band role" id="role">
+  <div class="wrap">
+    <h2>What I did</h2>
+    <ol class="rsteps">
+      <li><b>Led the research</b><span>Designed and led user research on what helps shoppers triage homes on Zillow.</span></li>
+      <li><b>Turned findings into design</b><span>Partnered with design to turn research into concepts, then tested them with shoppers.</span></li>
+      <li><b>Defined "good" for the AI</b><span>Built the eval criteria with Applied Science and content design, then ran human-in-the-loop analysis to refine model output.</span></li>
+      <li><b>Proved it with an A/B test</b><span>Designed and ran the A/B test to validate the experience before full launch.</span></li>
+    </ol>
+  </div>
+</section>
+<style>
+.pipe{background:var(--tint)}
+.pipe .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.stages{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.stg{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stg:not(:last-child)::after{content:"";position:absolute;right:-25px;top:50%;width:16px;height:16px;border-top:3.5px solid var(--pur2);border-right:3.5px solid var(--pur2);border-radius:2px;transform:translateY(-50%) rotate(45deg)}
+.stg h3{font-size:18px;margin-bottom:8px}
+.stg p{font-size:15px;color:var(--soft)}
+
+.gtag{display:inline-block;margin-top:10px;background:var(--pur);color:#fff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:999px}
+.hard{margin-top:clamp(36px,4vw,52px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
+.tt{font:700 clamp(22px,2.4vw,28px)/1.15 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.tcards{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+@media(max-width:1100px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc{padding:0}
+.tc h3{font-size:17px;margin-bottom:4px}
+.tc p{font-size:15px;color:var(--soft)}
+@media(max-width:800px){.tcards{grid-template-columns:minmax(0,1fr)}}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.team span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+@media(max-width:900px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stg:nth-child(2)::after{display:none}}
+@media(max-width:700px){.pipe .lead,.hard{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stages{grid-template-columns:minmax(0,1fr)}.stg::after{display:none}}
+</style>
+<section class="band pipe" id="pipeline">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <h2>How the underlying AI works</h2>
+        <p class="kick">Every insight is generated, benchmarked, scored and gated before a shopper sees it.</p>
+      </div>
+      <p class="ax" style="margin-top:0"><b>Why it matters:</b> The experience is only as strong as insight quality. The model is probabilistic, so the design has to flex to whatever it returns.</p>
+    </div>
+    <div class="stages">
+      <div class="stg"><h3>Generate</h3><p>A multimodal LLM synthesizes listing descriptions, MLS attributes and photos into candidate insights for each shopper-home pair.</p></div>
+      <div class="stg"><h3>Compare</h3><p>Each candidate is benchmarked against a set of comparable nearby homes for sale, so only attributes that are rare for that price and location qualify.</p></div>
+      <div class="stg gate"><h3>Evaluate</h3><p>An LLM-as-a-judge scores every insight for grounding, objectivity, rarity and redundancy. Human-in-the-loop review surfaces new failure modes and folds them back into the eval rubric.</p></div>
+      <div class="stg"><h3>Surface</h3><p>Only insights that clear the bar are precomputed, ranked and served into the experience: up to six in email, with richer context on the listing page.</p></div>
+    </div>
+    <div class="hard">
+      <h3 class="tt">Product trade-off decisions I made</h3>
+      <div class="tcards">
+        <div class="tc"><h3>Dynamic design</h3><p>The model returns zero to six insights of any length, so the layout flexes to fit whatever comes back instead of forcing a fixed template.</p></div>
+        <div class="tc"><h3>Timeliness over completeness</h3><p>Speed of recommendations is Zillow's competitive edge, so getting a home in front of a shopper fast beats perfect insights. If insights miss the 5-minute latency window, the email sends on time without them.</p></div>
+        <div class="tc"><h3>Freshness over consistency</h3><p>The model is expensive and runs once a day. Email isn't dynamic, meaning it can't change once it's sent and lives in the inbox forever. So the listing page always shows the latest insights, even if they differ from the email.</p></div>
+        <div class="tc"><h3>Positive insights only</h3><p>After extensive discussions with Legal and Fair Housing, insights only highlight what stands out in a home's favor, never what makes it objectively worse than others nearby.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<style>
+.foot .wrap{align-items:flex-end;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.bline{font-size:clamp(18px,2vw,22px);font-family:Sora,Inter,sans-serif;color:var(--ink);max-width:40em;margin:0 0 28px}
+.foot{position:relative;overflow:hidden}
+.foot .wrap{position:relative;z-index:1}
+.foot p.chat{font:600 clamp(18px,2vw,22px) Sora,Inter,sans-serif;color:var(--pur2);margin-top:6px}
+.foot p.sig{margin-top:clamp(28px,4vw,48px);padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.foot h2{font-size:clamp(24px,3vw,32px)}
+.foot p{color:var(--soft);margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pur);color:var(--pur2);font-weight:700;text-decoration:none}
+.links a.fill{background:var(--pur);color:#fff}
+.cbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pur);background:transparent;color:var(--pur2);font:700 16px Inter,sans-serif;cursor:pointer}
+.cbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.links a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.credit{margin-top:20px;font-size:14px;color:var(--soft)}
+</style>
+<style>
+.imp{background:#0041d9;color:#fff;position:relative;overflow:hidden}
+.imp .wrap{position:relative;z-index:1}
+.imp h2{color:#fff}
+.nums{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 40px}
+.num b{display:block;font:800 clamp(40px,5vw,60px)/1 Sora,sans-serif;color:#fff;letter-spacing:-.02em}
+.num span{display:block;margin-top:10px;font-size:16px;color:#dce6ff;max-width:22em}
+.fn{margin-top:26px;font-size:13px;color:#b9ccff;max-width:60em}
+@media(max-width:760px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band imp" id="impact">
+  <div class="wrap">
+    <h2>Impact</h2>
+    <div class="nums">
+      <div class="num"><b>97%</b><span>model shipped at 97% precision</span></div>
+      <div class="num"><b>+3%</b><span>projected lift in email click-through</span></div>
+      <div class="num"><b>~$1.9M</b><span>projected annual revenue</span></div>
+    </div>
+  </div>
+</section>
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <h2>Thanks for taking a look</h2>
+      <p class="chat">Let's chat.</p>
+    </div>
+    <div class="links">
+      <a class="fill" href="https://www.linkedin.com/in/valeriesans/">Message me on LinkedIn</a>
+      <button type="button" id="copyEmail" class="cbtn">Copy my email</button>
+    </div>
+  </div>
+  <p class="wrap sig">Valerie Sans · valerie.j.sans@gmail.com</p>
+</footer>
+
+<script>
+{
+const spark='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#6004b0" d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path fill="#0041d9" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>';
+const insights=[
+  ["Fourth bedroom","Homes with four bedrooms are rare under $700K in this area."],
+  ["Fenced backyard","Most similar homes nearby have no fenced yard."],
+  ["Renovated kitchen","New appliances and counters, uncommon at this price."],
+  ["Walk-in primary closet","Unusual for homes you've saved recently."],
+  ["Lower HOA","About $120 a month below similar homes you've viewed."],
+  ["Bonus room","A finished flex space over the garage."]
+];
+const variants={
+  pills:{hot:[70.9,24.8,5,90],img:"img/pills.jpg",alt:"Email design with six insight pills under What stands out",note:"Shipped direction. Fast to scan, and it held up best in user research. Up to six pills, or fewer if the model has less to say."},
+  one:{hot:[80.8,17.5,10.5,82],img:"img/one.jpg",alt:"Email design showing one explained insight and a See 3 more link",note:"One full insight plus \"see more.\" Good for depth, but I held it back until the listing page could deliver the rest, so the email never promised something the site didn't have."},
+  full:{hot:[75.2,23.6,11,83],img:"img/full.jpg",alt:"Email design listing three insights with explanations",note:"Every insight with its reason. Richest, but long. It risked pushing the call to action down and hurting how the email renders in inboxes."},
+  blur:{img:"img/cta.jpg",alt:"Two CTA explorations: a Plus more pill and a blurred teaser pill",note:"A \"Plus more\" pill and a blurred teaser hinting at more on the site. The blurred one needed its own research round to check people read it as \"more inside,\" not a loading bug."}
+};
+const shot=document.getElementById('shot'),btns=[...document.querySelectorAll('.seg button')];
+const hot=document.getElementById('hot'),sv=document.getElementById('sv'),hv=document.getElementById('hv');
+function place(d){if(d.hot){hot.hidden=false;hot.style.top=d.hot[0]+'%';hot.style.height=d.hot[1]+'%';hot.style.left=d.hot[2]+'%';hot.style.width=d.hot[3]+'%'}else hot.hidden=true}
+function back(){hv.hidden=true;sv.style.visibility=""}
+function show(v){
+  const d=variants[v];clearT();clearTimeout(hold);curV=v;back();T.push(setTimeout(cycle,1200));shot.style.opacity=0;
+  setTimeout(()=>{shot.removeAttribute('width');shot.removeAttribute('height');shot.src=d.img;shot.alt=d.alt;place(d);shot.style.opacity=1},150);
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+}
+place(variants.pills);
+const cur=document.getElementById('cur');let curV='pills',T=[],hold=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clearT(){T.forEach(clearTimeout);T=[];cur.className='cur';cur.style.left='85%';cur.style.top='96%'}
+function at(ms,f){T.push(setTimeout(f,ms))}
+function open(){sv.style.visibility="hidden";hv.hidden=false;hv.scrollTop=0;const im=hv.querySelector('img'),bar=hv.querySelector('.bar');const target=Math.max(0,bar.offsetHeight+im.offsetHeight*.52-24-(hv.clientHeight-im.offsetHeight*.45));setTimeout(()=>hv.scrollTo({top:target,behavior:reduce?'auto':'smooth'}),350)}
+function cycle(){clearT();back();const d=variants[curV];if(!d.hot||reduce)return;
+  at(400,()=>cur.classList.add('on'));
+  at(700,()=>{cur.style.left=(d.hot[2]+d.hot[3]*.55)+'%';cur.style.top=(d.hot[0]+d.hot[1]*.5)+'%'});
+  at(1800,()=>{cur.classList.add('press');hot.classList.add('flash')});
+  at(2000,()=>{cur.classList.remove('press')});
+  at(2250,()=>{hot.classList.remove('flash');open()});
+  at(6200,()=>{back();cur.className='cur';cur.style.left='85%';cur.style.top='96%'});
+  at(8200,cycle);}
+function pause(){clearT();clearTimeout(hold);hold=setTimeout(cycle,7000)}
+hot.addEventListener('click',()=>{pause();open();T.push(setTimeout(back,5000))});
+document.getElementById('back').addEventListener('click',()=>{pause();back()});
+at(1500,cycle);
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+Object.values(variants).forEach(d=>{const i=new Image();i.src=d.img});
+
+
+
+
+const stage=document.getElementById('stage');
+stage.id='top-card';
+const cb=document.getElementById('copyEmail'),EM='valerie.j.sans@gmail.com';
+function copied(ok){cb.textContent=ok?'Copied!':EM;setTimeout(()=>{cb.textContent='Copy my email'},ok?1800:6000)}
+function fallback(){try{const t=document.createElement('textarea');t.value=EM;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();copied(ok)}catch(e){copied(false)}}
+cb.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(EM).then(()=>copied(true),fallback)}else fallback()});
+
+const rnd=(()=>{let x=7;return()=>(x=x*16807%2147483647)/2147483647})();
+function sky(el,n){const d=document.createElement('div');d.className='sky';d.setAttribute('aria-hidden','true');el.prepend(d);const R=el.getBoundingClientRect(),W=R.width,H=R.height;const boxes=[...el.querySelectorAll('h1,h2,p,.proj,.num,.sc,.shot,.seg,.who,.tldr,.wtag,.switch')].map(e=>{const r=e.getBoundingClientRect();return [r.left-R.left-14,r.top-R.top-14,r.right-R.left+14,r.bottom-R.top+14]});let placed=0,tries=0;const pts=[];while(placed<n&&tries<n*60){tries++;const x=rnd()*W,y=rnd()*H,z=6+rnd()*20;if(boxes.some(q=>x+z>q[0]&&x<q[2]&&y+z>q[1]&&y<q[3]))continue;const cx=x+z/2,cy=y+z/2;if(pts.some(p=>Math.hypot(p[0]-cx,p[1]-cy)<(p[2]+z)/2+34))continue;pts.push([cx,cy,z]);const c=['','w','w','p'][Math.floor(rnd()*4)];const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','sp '+c);s.style.cssText='left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(rnd()*3).toFixed(2)+'s;animation-duration:'+(2+rnd()*2.5).toFixed(2)+'s';s.innerHTML='<path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/>';d.appendChild(s);placed++}}
+const skies=()=>{document.querySelectorAll('.sky').forEach(e=>e.remove());sky(document.querySelector('.hero'),50);sky(document.getElementById('impact'),22)};
+const runSky=()=>{let t;return()=>{clearTimeout(t);t=setTimeout(skies,200)}};const rs=runSky();window.addEventListener('load',skies);document.querySelectorAll('.sc').forEach(d=>d.addEventListener('toggle',rs));document.fonts&&document.fonts.ready.then(skies);window.addEventListener('resize',rs);
+
+
+}
+</script>
+</body>
+</html>
