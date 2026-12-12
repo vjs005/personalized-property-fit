@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuyAbility · Valerie Sans, Product Manager, Zillow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident case study, plain words
+   IDEA the shipped email as an annotated specimen; the story is a hypothesis that missed and a better finding
+   COLOUR BuyAbility green: deep forest ink, teal accent, mint ground; no sparkles
+   LAYOUT hero: email left with numbered callouts, story right; then cards, a "what happened" compare, steps rail, trade-offs, impact */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#06201b);--ink:light-dark(#0b2a24,#e8f4ef);--soft:light-dark(#4b6460,#a9c4bc);
+--teal:#136f65;--teal2:light-dark(#136f65,#5fd3bf);--deep:#0b3b34;--mint:light-dark(#eaf5f0,#0b2c26);--mint2:light-dark(#d7eee5,#123a33);
+--lime:#b6f09c;--line:light-dark(#d3e5dd,#1f4a42);--card:light-dark(#ffffff,#0e302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font:600 clamp(19px,2vw,23px)/1.3 Sora,Inter,sans-serif;color:var(--teal2);margin-top:10px;max-width:34em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar + tabs */
+.top{background:var(--mint);padding:18px max(5vw,16px) 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.who{display:flex;flex-wrap:wrap;font:600 15px/1.4 Inter,sans-serif;color:var(--soft)}
+.who span:first-child{color:var(--ink);font-weight:700}
+.who span+span::before{content:"\00B7";margin:0 12px;color:var(--teal2)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font:600 14px Inter,sans-serif;color:var(--soft);text-decoration:none;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--deep);color:#fff}
+.tabs a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:480px){.who{font-size:13.5px}.who span+span::before{margin:0 7px}.tabs a{padding:0 12px;font-size:13px}}
+
+/* hero */
+.hero{background:var(--mint);position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.curve{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.proj{display:inline-flex;align-items:center;gap:8px;font:700 clamp(15px,1.5vw,17px)/1.2 Sora,Inter,sans-serif;color:var(--teal2);margin:0 0 16px}
+.proj::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal2)}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800;color:var(--ink);max-width:15em}
+.hl{white-space:nowrap;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);padding:0 .08em;color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hl{background:none;color:var(--lime)}}
+:root[data-theme=dark] .hl{background:none;color:var(--lime)}
+.qs{font:600 clamp(16px,1.5vw,18px)/1.65 Inter,sans-serif;margin-top:22px;color:var(--ink);border-left:3px solid var(--teal2);padding:2px 0 2px 16px}
+.lede{margin-top:clamp(20px,2.4vw,26px);font-size:clamp(17px,1.6vw,19px);max-width:34em;color:var(--ink)}
+.tldr{display:inline-block;background:var(--deep);color:#fff;font:800 13px/1 Sora,Inter,sans-serif;padding:6px 10px;border-radius:999px;margin-right:8px;vertical-align:2px}
+
+/* hero top */
+.top2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+@media(max-width:900px){.top2{grid-template-columns:minmax(0,1fr)}}
+.prob .pt{font:700 16px Sora,Inter,sans-serif;color:var(--ink);margin-bottom:4px}
+.prob p:not(.pt){font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--ink);max-width:34em}
+.prob sup{font-size:.55em;line-height:0}
+
+/* annotated email */
+.anno-wrap{margin-top:clamp(44px,6vw,80px)}
+.at{font-size:clamp(22px,2.4vw,28px);margin-bottom:clamp(18px,2.4vw,28px)}
+.anno{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:0 44px;align-items:stretch}
+.shot{margin:0;width:100%;background:#fff;border-radius:22px;padding:10px;box-shadow:0 28px 60px -24px rgba(6,40,34,.55),0 0 0 1px rgba(19,111,101,.12);position:relative;align-self:start}
+.iw{position:relative}
+.iw img{display:block;width:100%;height:auto;border-radius:14px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2.5px solid #fff;background:var(--deep);color:#fff;font:800 14px/1 Sora,sans-serif;display:grid;place-items:center;box-shadow:0 4px 12px rgba(6,40,34,.35)}
+.notes{list-style:none;margin:0;padding:0;position:relative;counter-reset:n}
+.notes li{position:absolute;left:0;right:0;top:var(--y);transform:translateY(-22px);max-width:30em;padding-left:46px}
+.notes li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;font:800 14px/32px Sora,sans-serif;text-align:center}
+.notes li::after{content:"";position:absolute;left:-40px;top:15px;width:36px;border-top:2px dashed var(--teal2);opacity:.6}
+.notes b{display:block;font:700 18px/1.3 Sora,Inter,sans-serif;margin-top:4px}
+.notes span{display:block;font-size:16px;color:var(--soft);line-height:1.5;margin-top:4px}
+.priv{margin-top:12px;font-size:13px;font-style:italic;color:var(--soft);width:min(100%,420px);text-align:center}
+@media(max-width:900px){.anno{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 36px}.notes li{padding-left:40px}.notes li::after{left:-34px;width:30px}.notes b{font-size:16px}.notes span{font-size:14.5px}}
+@media(max-width:640px){.anno{grid-template-columns:minmax(0,1fr)}.shot{max-width:420px;margin-inline:auto}.notes{margin-top:24px;display:grid;gap:18px}.notes li{position:relative;top:auto;transform:none}.notes li::after{display:none}.priv{margin-inline:auto}}
+
+/* summary cards */
+.sum{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.sum{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.sum{grid-template-columns:minmax(0,1fr)}}
+.sc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal2);border-radius:18px;padding:18px 20px}
+.sc summary{list-style:none;cursor:pointer;flex:1;display:flex;flex-direction:column}
+.sc summary::-webkit-details-marker{display:none}
+.sc summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:8px}
+.sc b{display:block;font:800 17px Sora,sans-serif;color:var(--teal2);margin-bottom:6px}
+.sc span{display:block;font-size:15px;line-height:1.5;color:var(--ink)}
+.more2{display:inline-block;margin-top:auto;padding-top:12px;font:700 13px Inter,sans-serif;font-style:normal;color:var(--teal2)}
+.more2::after{content:" +"}
+.sc[open] .more2::after{content:" \2212"}
+.ex{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;line-height:1.5;color:var(--ink)}
+.ex p+p,.ex p+ul{margin-top:8px}
+.ex ul{margin:6px 0 0;padding-left:18px}
+.ex b{display:inline;font:inherit;font-weight:700;color:var(--ink);margin:0}
+.ex q{font-style:italic}
+
+
+/* why it mattered */
+.why .grid{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.why .grid{grid-template-columns:minmax(0,1fr)}}
+.why h3{font-size:clamp(20px,2vw,24px);margin-bottom:10px}
+.why .txt p{font-size:17px;max-width:36em}
+.why .txt p+p{margin-top:12px}
+.quotes{margin-top:22px;display:grid;gap:10px}
+.qsrc{font-size:13px;font-style:italic;color:var(--soft);padding-left:26px}
+.why blockquote{margin:0;padding:18px 22px;background:var(--mint);border-left:4px solid var(--teal2);border-radius:0 16px 16px 0;font:600 clamp(17px,1.7vw,19px)/1.45 Sora,Inter,sans-serif;color:var(--ink)}
+.why blockquote cite{display:block;margin-top:8px;font:500 14px Inter,sans-serif;font-style:normal;color:var(--soft)}
+.stat{display:grid;gap:14px}
+.tile{background:var(--deep);color:#e8f4ef;border-radius:20px;padding:22px 24px}
+.tile b{display:block;font:800 clamp(40px,4.6vw,56px)/1 Sora,sans-serif;color:var(--lime);letter-spacing:-.02em}
+.tile span{display:block;margin-top:8px;font-size:16px;color:#c6dfd7}
+.why .lead2{font-size:17px;margin:0 0 16px;max-width:32em}
+.onsite{margin-top:clamp(36px,4vw,56px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
+.gal{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(6,40,34,.45)}
+.gal figcaption{margin-top:10px;font-size:15px;color:var(--soft);max-width:34em}
+.why .so{margin-top:16px;font-size:16px;color:var(--soft)}
+
+.pq{margin:14px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--teal2);font:500 14px/1.5 Inter,sans-serif;font-style:italic;color:var(--ink);max-width:36em}
+.pq cite{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
+.ex figure{margin:0}
+.ex figure+figure{margin-top:14px}
+.ex img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.ex figcaption{margin-top:6px;font-size:13px;font-style:italic;color:var(--soft)}
+.eyebrow{font:700 14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+/* the twist */
+.twist{background:var(--deep);color:#e8f4ef}
+.twist h2{color:#fff}
+.twist .kick{color:var(--lime)}
+.cmp{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.col{border-radius:20px;padding:22px 24px}
+.col.exp{border:1.5px dashed rgba(232,244,239,.35)}
+.col.got{background:#0f4a41;border:1.5px solid #2e7d6f}
+.col h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-family:Inter,sans-serif;font-weight:700;color:#a9cfc4;margin-bottom:12px}
+.col p.big{font:700 clamp(20px,2.2vw,25px)/1.25 Sora,sans-serif;color:#fff}
+.col p.sm{margin-top:10px;font-size:15px;color:#c6dfd7}
+.rows{margin-top:6px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:baseline}
+.row b{font:800 clamp(24px,2.6vw,30px)/1 Sora,sans-serif;color:var(--lime);letter-spacing:-.02em}
+.row b.dn{color:#ffc7a8}
+.row span{font-size:15.5px;color:#e8f4ef;line-height:1.4}
+.read{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px}
+@media(max-width:860px){.read{grid-template-columns:minmax(0,1fr)}}
+.read h3{font-size:19px;color:#fff;margin-bottom:8px}
+.read p{font-size:16px;color:#c6dfd7}
+
+
+/* steps rail */
+.role h2{max-width:14em}
+.rail{margin:clamp(28px,4vw,44px) 0 0;padding:0;list-style:none;counter-reset:r;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
+.rail li{position:relative}
+.rail li::before{counter-increment:r;content:counter(r);display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--mint);border:2px solid var(--teal2);color:var(--teal2);font:800 19px Sora,sans-serif;position:relative;z-index:1}
+.rail b{display:block;font:700 18px/1.25 Sora,Inter,sans-serif;margin:16px 0 6px}
+.rail span{display:block;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rail{grid-template-columns:minmax(0,1fr);gap:26px}}
+
+/* trade-offs (matches PPF) */
+.trade{background:var(--bg)}
+.tt{font:700 clamp(22px,2.4vw,28px)/1.15 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.tcards{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;max-width:980px}
+.tc{padding:0}
+.tc h3{font-size:17px;margin-bottom:4px}
+.tc p{font-size:15px;color:var(--soft)}
+@media(max-width:800px){.tcards{grid-template-columns:minmax(0,1fr)}}
+
+/* impact */
+.imp .nums{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 40px}
+@media(max-width:760px){.imp .nums{grid-template-columns:minmax(0,1fr)}}
+.num{border-top:3px solid var(--teal2);padding-top:16px}
+.num b{display:block;font:800 clamp(42px,5vw,62px)/1 Sora,sans-serif;color:var(--teal2);letter-spacing:-.02em}
+.num span{display:block;margin-top:10px;font-size:16px;color:var(--soft);max-width:22em}
+
+/* footer */
+.foot{background:var(--mint)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.foot h2{font-size:clamp(24px,3vw,32px)}
+.foot p.chat{font:600 clamp(18px,2vw,22px) Sora,Inter,sans-serif;color:var(--teal2);margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a,.cbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--teal);color:var(--teal2);font:700 16px Inter,sans-serif;text-decoration:none;background:transparent;cursor:pointer}
+.links a.fill{background:var(--deep);border-color:var(--deep);color:#fff}
+.links a:focus-visible,.cbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.foot p.sig{display:block;margin-top:clamp(28px,4vw,48px);padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="who"><span>Valerie Sans</span><span>Senior Product Manager</span><span>Zillow</span></div>
+    <nav class="tabs" aria-label="Projects">
+      <a href="../">Personalized Property Fit</a>
+      <a href="./" aria-current="page">BuyAbility</a>
+    </nav>
+  </div>
+</div>
+
+<header class="band hero">
+  <div class="wrap top2">
+    <div>
+      <p class="proj">BuyAbility</p>
+      <h1>Falling for a home on Zillow is easy. Knowing if you can afford it<br><span class="hl">is the hard part.</span></h1>
+      <p class="qs">Is this home in my budget?<br>Am I ready to buy?<br>What's my next step?</p>
+    </div>
+    <div class="side">
+        <div class="prob">
+        <p class="pt"><span aria-hidden="true">💡</span> The problem</p>
+        <p>Shoppers completed their BuyAbility<sup>&#8480;</sup> on Zillow, trusting us with their income, savings and credit information. But we kept recommending homes they clearly couldn't afford, even though we had the numbers to know better.</p>
+        <blockquote class="pq">"I don't understand why I put my info in the BuyAbility tool and adjust my filters when I'm still shown things that are way over my budget and affordability. What's the point?"<cite>Zillow shopper feedback</cite></blockquote>
+      </div>
+        <p class="lede"><span class="tldr">TL;DR</span> I led the launch of BuyAbility in Zillow's email and push notifications, the channels that introduce shoppers to new homes and drive 18% of all Zillow site and app traffic. I ran the user research, partnered with design on the experience, defined the test strategy and ran the test. When the results surprised us, I dug in, learned something new about shoppers and made the launch decisions.</p>
+    </div>
+  </div>
+  <div class="wrap anno-wrap">
+    <h2 class="at">What the BuyAbility product looked like</h2>
+    <div class="anno">
+      <figure class="shot"><div class="iw">
+        <img src="img/email.jpg" alt="Zillow recommendation email: intro says the home is within your BuyAbility, the listing card has a Within BuyAbility tag, and a Zillow Home Loans module suggests getting pre-qualified" width="720" height="1199">
+        <span class="pin" style="left:96.5%;top:18.6%" aria-hidden="true">1</span>
+        <span class="pin" style="left:96.5%;top:55.6%" aria-hidden="true">2</span>
+        <span class="pin" style="left:96.5%;top:80%" aria-hidden="true">3</span>
+      </div></figure>
+      <ol class="notes">
+        <li style="--y:18.6%"><b>Budget context up front</b><span>The intro tells shoppers the home fits their BuyAbility, with a link to view or update it.</span></li>
+        <li style="--y:55.6%"><b>"Within BuyAbility" tag</b><span>Homes that fit a shopper's budget are tagged, so they can spot them at a glance.</span></li>
+        <li style="--y:80%"><b>A personalized next step</b><span>The home loans module picks up from their BuyAbility estimate, with a quick path to pre-qualification.</span></li>
+      </ol>
+    </div>
+    <p class="priv">The shipped design, shown only to shoppers enrolled in BuyAbility.</p>
+  </div>
+  <div class="wrap">
+    <div class="sum">
+      <details class="sc"><summary><b>What is BuyAbility?</b><span>A personalized estimate of what a shopper can afford, built from their income, savings and credit, and updated as interest rates change.</span><i class="more2">More</i></summary>
+        <div class="ex"><figure><img src="img/site-landing.jpg" alt="Zillow's BuyAbility page with target home price, max home price, target payment and rate" width="1392" height="542" loading="lazy"><figcaption>Shoppers enter their finances once to get a personal budget.</figcaption></figure><figure><img src="img/site-home.jpg" alt="Zillow homepage module: Find homes you can afford with BuyAbility, homes tagged Within BuyAbility" width="1260" height="415" loading="lazy"><figcaption>Homes that fit a shopper's budget get a "Within BuyAbility" tag.</figcaption></figure></div></details>
+      <details class="sc"><summary><b>Why was this product surface important?</b><span>Zillow's email and push notifications are the primary way many shoppers get introduced to new homes they love, driving 18% of all Zillow traffic.</span><i class="more2">More</i></summary>
+        <div class="ex"><p><b>Reach:</b> comms reach 82% of Zillow's high-intent shoppers.</p><p><b>Engagement:</b> BuyAbility shoppers were already some of the most engaged comms users.</p><p><b>The business bet:</b> more confident shoppers would mean more mortgage leads for Zillow Home Loans.</p></div></details>
+      <details class="sc"><summary><b>A/B test design</b><span>Tested the BuyAbility experience against the existing one, with mortgage leads as the goal and inbox health as the guardrail.</span><i class="more2">More</i></summary>
+        <div class="ex"><p><b>Hypothesis:</b> If shoppers can easily find homes they can afford, they'll feel ready to finance with Zillow Home Loans.</p><ul><li><b>Control:</b> existing experience (no BuyAbility)</li><li><b>Treatment:</b> the same experience with BuyAbility added</li><li><b>Primary:</b> pre-qual leads, viable leads, assigned leads</li><li><b>Guardrails:</b> opens, clicks, unsubscribes, spam complaints</li></ul></div></details>
+    </div>
+  </div>
+</header>
+
+<section class="band role" id="role">
+  <div class="wrap">
+    <h2>What I did</h2>
+    <ol class="rail">
+      <li><b>Ran the user research</b><span>Tested BuyAbility email concepts with shoppers. They called a change in their BuyAbility "newsworthy" and trusted Zillow's advice on what they could afford.</span></li>
+      <li><b>Partnered with design</b><span>Turned the research into the product experience: budget context, the "Within BuyAbility" tag and a personalized next step.</span></li>
+      <li><b>Defined the test strategy</b><span>Set the hypothesis, metrics and guardrails, starting where the product reaches the most BuyAbility shoppers.</span></li>
+      <li><b>Ran the test</b><span>Ran the A/B test for seven weeks, comparing the BuyAbility experience with the existing one.</span></li>
+      <li><b>Interpreted unexpected results</b><span>The results missed the original goal. Digging in, we learned something new about how shoppers decide when they're ready to buy.</span></li>
+      <li><b>Made the launch decisions</b><span>Launched to 100% based on what the test actually showed, then built out the feature expansion roadmap.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band twist" id="twist">
+  <div class="wrap">
+    <p class="eyebrow">Impact</p>
+    <h2>The test missed its goal. But it found something better.</h2>
+    <p class="kick">Mortgage leads didn't go up. But shopping did.</p>
+    <div class="cmp">
+      <div class="col exp">
+        <h3>What we expected</h3>
+        <p class="big">More mortgage leads for Zillow Home Loans.</p>
+        <p class="sm">Shoppers would see a home within budget, feel ready, and apply for pre-qualification.</p>
+      </div>
+      <div class="col got">
+        <h3>What happened</h3>
+        <div class="rows">
+          <div class="row"><b>+3%</b><span>visits</span></div>
+          <div class="row"><b>+5%</b><span>engaged buyers</span></div>
+          <div class="row"><b class="dn">&minus;4%</b><span>mortgage pre-qual submits, while qualified leads held steady</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="read">
+      <div><h3>What we learned</h3><p>Seeing their BuyAbility up front told shoppers whether they were ready to buy. Many weren't, so they didn't apply that day. They kept shopping and fine-tuning their numbers instead. BuyAbility was building their financial confidence, and fewer low-quality leads saved loan officers time.</p></div>
+      <div><h3>The launch decision</h3><p>Launched to 100%. Engagement grew with no harm to inbox health, and the leads that mattered held steady. Every test is an opportunity to evolve the product. My job is to act on what it actually shows, not what I hoped it would show. Each test sharpens my product sense, and the next bet gets better.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band trade" id="tradeoffs">
+  <div class="wrap">
+    <h3 class="tt">Product trade-off decisions I made</h3>
+    <div class="tcards">
+      <div class="tc"><h3>Financial literacy over low-quality leads</h3><p>Showing shoppers their BuyAbility up front meant fewer applied for a mortgage before they were ready. With the Home Loans team, I decided that was worth it. Helping people understand what they can afford is the right thing to do, even if it costs some low-quality leads.</p></div>
+      <div class="tc"><h3>Trust over stretch</h3><p>BuyAbility is built on self-reported numbers that often run high. So the product never nudges shoppers toward homes above it. Their max is treated as a true upper bound.</p></div>
+      <div class="tc"><h3>Biggest audience first</h3><p>Started where the product reaches the most BuyAbility shoppers, engages them most and was simplest to design. More complex surfaces came later.</p></div>
+      <div class="tc"><h3>No net new campaigns</h3><p>BuyAbility made existing messages more useful instead of adding new ones, so shoppers' inboxes didn't get any louder.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <h2>Thanks for taking a look</h2>
+      <p class="chat">Let's chat.</p>
+    </div>
+    <div class="links">
+      <a class="fill" href="https://www.linkedin.com/in/valeriesans/">Message me on LinkedIn</a>
+      <button type="button" id="copyEmail" class="cbtn">Copy my email</button>
+    </div>
+  </div>
+  <p class="wrap sig">Valerie Sans · valerie.j.sans@gmail.com</p>
+</footer>
+
+<script>
+{
+const cards=[...document.querySelectorAll('.sc')];let syncing=false;
+cards.forEach(c=>c.addEventListener('toggle',()=>{if(syncing)return;syncing=true;cards.forEach(o=>{if(o!==c)o.open=c.open});setTimeout(()=>{syncing=false},0)}));
+const cb=document.getElementById('copyEmail'),EM='valerie.j.sans@gmail.com';
+function copied(ok){cb.textContent=ok?'Copied!':EM;setTimeout(()=>{cb.textContent='Copy my email'},ok?1800:6000)}
+function fallback(){try{const x=document.createElement('textarea');x.value=EM;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();copied(ok)}catch(e){copied(false)}}
+cb.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(EM).then(()=>copied(true),fallback)}else fallback()});
+}
+</script>
+<script data-goatcounter="https://valeriesans.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

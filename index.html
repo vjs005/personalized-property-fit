@@ -77,6 +77,14 @@ p{margin:0}
 .proj{font:700 clamp(16px,1.6vw,19px)/1.2 Sora,Inter,sans-serif;color:var(--spark);margin:0 0 14px}
 .who{margin:0 0 clamp(36px,5vw,64px);display:flex;flex-wrap:wrap;gap:4px 0;font:600 15px/1.4 Inter,sans-serif;color:#d6def0}
 .who span+span::before{content:"\00B7";margin:0 12px;color:var(--spark)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:clamp(36px,5vw,64px)}
+.topbar .who{margin:0}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.08);border:1px solid #2d4488;border-radius:999px;padding:4px;position:relative;z-index:1}
+.tabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font:600 14px Inter,sans-serif;color:#d6def0;text-decoration:none;white-space:nowrap}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current=page]{background:#fff;color:#001751}
+.tabs a:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+@media(max-width:480px){.tabs a{padding:0 12px;font-size:13px}}
 @media(max-width:480px){.who{font-size:13.5px}.who span+span::before{margin:0 7px}}
 .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#fff}
 
@@ -147,7 +155,7 @@ p{margin:0}
 @media(max-width:860px){.dz{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band hero">
-  <div class="wrap"><div class="who"><span>Valerie Sans</span><span>Senior Product Manager</span><span>Zillow</span></div></div>
+  <div class="wrap topbar"><div class="who"><span>Valerie Sans</span><span>Senior Product Manager</span><span>Zillow</span></div><nav class="tabs" aria-label="Projects"><a href="./" aria-current="page">Personalized Property Fit</a><a href="buyability/">BuyAbility</a></nav></div>
   <div class="wrap dz">
     <div class="intro">
       <p class="proj">Personalized Property Fit</p>
@@ -373,7 +381,7 @@ function fallback(){try{const t=document.createElement('textarea');t.value=EM;t.
 cb.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(EM).then(()=>copied(true),fallback)}else fallback()});
 
 const rnd=(()=>{let x=7;return()=>(x=x*16807%2147483647)/2147483647})();
-function sky(el,n){const d=document.createElement('div');d.className='sky';d.setAttribute('aria-hidden','true');el.prepend(d);const R=el.getBoundingClientRect(),W=R.width,H=R.height;const boxes=[...el.querySelectorAll('h1,h2,p,.proj,.num,.sc,.shot,.seg,.who,.tldr,.wtag,.switch')].map(e=>{const r=e.getBoundingClientRect();return [r.left-R.left-14,r.top-R.top-14,r.right-R.left+14,r.bottom-R.top+14]});let placed=0,tries=0;const pts=[];while(placed<n&&tries<n*60){tries++;const x=rnd()*W,y=rnd()*H,z=6+rnd()*20;if(boxes.some(q=>x+z>q[0]&&x<q[2]&&y+z>q[1]&&y<q[3]))continue;const cx=x+z/2,cy=y+z/2;if(pts.some(p=>Math.hypot(p[0]-cx,p[1]-cy)<(p[2]+z)/2+34))continue;pts.push([cx,cy,z]);const c=['','w','w','p'][Math.floor(rnd()*4)];const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','sp '+c);s.style.cssText='left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(rnd()*3).toFixed(2)+'s;animation-duration:'+(2+rnd()*2.5).toFixed(2)+'s';s.innerHTML='<path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/>';d.appendChild(s);placed++}}
+function sky(el,n){const d=document.createElement('div');d.className='sky';d.setAttribute('aria-hidden','true');el.prepend(d);const R=el.getBoundingClientRect(),W=R.width,H=R.height;const boxes=[...el.querySelectorAll('h1,h2,p,.proj,.num,.sc,.shot,.seg,.who,.tabs,.tldr,.wtag,.switch')].map(e=>{const r=e.getBoundingClientRect();return [r.left-R.left-14,r.top-R.top-14,r.right-R.left+14,r.bottom-R.top+14]});let placed=0,tries=0;const pts=[];while(placed<n&&tries<n*60){tries++;const x=rnd()*W,y=rnd()*H,z=6+rnd()*20;if(boxes.some(q=>x+z>q[0]&&x<q[2]&&y+z>q[1]&&y<q[3]))continue;const cx=x+z/2,cy=y+z/2;if(pts.some(p=>Math.hypot(p[0]-cx,p[1]-cy)<(p[2]+z)/2+34))continue;pts.push([cx,cy,z]);const c=['','w','w','p'][Math.floor(rnd()*4)];const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','sp '+c);s.style.cssText='left:'+(x/W*100).toFixed(2)+'%;top:'+(y/H*100).toFixed(2)+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(rnd()*3).toFixed(2)+'s;animation-duration:'+(2+rnd()*2.5).toFixed(2)+'s';s.innerHTML='<path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/>';d.appendChild(s);placed++}}
 const skies=()=>{document.querySelectorAll('.sky').forEach(e=>e.remove());sky(document.querySelector('.hero'),50);sky(document.getElementById('impact'),22)};
 const runSky=()=>{let t;return()=>{clearTimeout(t);t=setTimeout(skies,200)}};const rs=runSky();window.addEventListener('load',skies);document.querySelectorAll('.sc').forEach(d=>d.addEventListener('toggle',rs));document.fonts&&document.fonts.ready.then(skies);window.addEventListener('resize',rs);
 
